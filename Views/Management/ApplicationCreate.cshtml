@@ -1,0 +1,96 @@
+﻿@model ApplicationViewModel
+
+@{
+    ViewData["Title"] = "Apply For Project";
+}
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header text-white">
+
+        <h4 class="mb-0 card-heading">
+            Apply For Project
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="ApplicationCreate"
+              asp-controller="Management"
+              method="post">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Student
+                    </label>
+
+                    <select asp-for="StudentID"
+                            asp-items="ViewBag.Students"
+                            class="form-select">
+
+                        <option value="">
+                            Select Student
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="StudentID"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Project
+                    </label>
+
+                    <select asp-for="ProjectID"
+                            asp-items="ViewBag.Projects"
+                            class="form-select">
+
+                        <option value="">
+                            Select Project
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="ProjectID"
+                          class="text-danger"></span>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <button type="submit"
+                    class="btn btn-success btn-sm">
+
+                <i class="fa fa-save"></i>
+                Submit Application
+
+            </button>
+
+            <a asp-action="ApplicationList"
+               asp-controller="Management"
+               class="btn btn-secondary btn-sm">
+
+                Back
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

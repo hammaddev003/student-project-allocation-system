@@ -1,0 +1,352 @@
+﻿@model DashboardVM
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    .dashboard-card {
+        /* background: white;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: 0 2px 12px rgba(0,0,0,.08);
+        transition: .3s; */
+        background: #fff;
+        /* border-radius: 16px; */
+        border-radius: var(--bs-card-inner-border-radius);
+        text-align: center;
+        box-shadow: 0 3px 15px rgba(0,0,0,.06);
+        transition: .3s;
+        overflow: hidden;
+    }
+
+        .dashboard-card:hover {
+            /* transform: translateY(-5px); */
+            transform: translateY(-4px);
+        }
+
+        .dashboard-card .card-body {
+            padding: 25px 15px;
+        }
+
+        .dashboard-card h2 {
+            /* margin: 10px 0;
+            font-weight: 700; */
+            font-size: 42px;
+            font-weight: 700;
+            margin: 10px 0 5px;
+        }
+
+        .dashboard-card h6 {
+            /* margin-bottom: 0px !important; */
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .dashboard-card p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .dashboard-card i {
+            /* margin-bottom: 0px !important; */
+            margin-bottom: 10px !important;
+        }
+
+        
+
+    .stat-primary {
+        border-left: 5px solid #0358a2;
+    }
+
+    .stat-success {
+        border-left: 5px solid #10b981;
+    }
+
+    .stat-warning {
+        border-left: 5px solid #f59e0b;
+    }
+
+    .stat-danger {
+        border-left: 5px solid #ef4444;
+    }
+
+    .dept-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        /* border-radius: 14px; */
+        border-radius: var(--bs-card-inner-border-radius);
+        padding: 18px;
+        transition: .3s;
+    }
+
+        .dept-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0,0,0,.08);
+        }
+
+    .dept-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #0358a2;
+        margin-bottom: 12px;
+    }
+
+    .dept-stats div {
+        margin-bottom: 8px;
+        color: #475569;
+    }
+
+    .dept-stats i {
+        width: 20px;
+        color: #0358a2;
+    }
+
+    .dept-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+        .dept-row strong {
+            color: #0358a2;
+        }
+
+    .welcome-card {
+        border-radius: var(--bs-card-inner-border-radius);
+    }
+
+    .card-department-summary {
+        max-height: 320px;
+        overflow-y: auto;
+    }
+</style>
+
+<div class="card border-0 shadow-sm mb-3 welcome-card">
+    <div class="card-body">
+        <h4 class="mb-1">
+            Welcome Admin 👋
+        </h4>
+        <p class="text-muted mb-0">
+            Student Project Allocation System Dashboard
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card dashboard-card border-0">
+            <div class="card-body text-center">
+                <i class="fas fa-user-graduate fa-3x text-primary mb-3"></i>
+                <h2>@Model.TotalStudents</h2>
+                <h6>Total Students</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card border-0">
+            <div class="card-body text-center">
+                <i class="fas fa-user-tie fa-3x text-success mb-3"></i>
+                <h2>@Model.TotalSupervisors</h2>
+                <h6>Total Supervisors</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card border-0">
+            <div class="card-body text-center">
+                <i class="fas fa-folder-open fa-3x text-warning mb-3"></i>
+                <h2>@Model.TotalProjects</h2>
+                <h6>Total Projects</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card border-0">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-building-columns fa-3x text-red mb-3"></i>
+                <h2>@Model.Departments</h2>
+                <h6>Total Departments</h6>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-md-3">
+        <div class="card dashboard-card border-0">
+            <div class="card-body text-center">
+                <i class="fas fa-tasks fa-3x text-red mb-3"></i>
+                <h2>@Model.TotalAllocations</h2>
+                <h6>Total Allocations</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card border-0">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-check-double fa-3x text-red mb-3"></i>
+                <h2>@Model.ApprovedApplications</h2>
+                <h6>Approved Allocations</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card border-0">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-hourglass-half fa-3x text-red mb-3"></i>
+                <h2>@Model.PendingApplications</h2>
+                <h6>Pending Allocations</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card border-0">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-ban fa-3x text-red mb-3"></i>
+                <h2>@Model.RejectedApplications</h2>
+                <h6>Rejected Allocations</h6>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row mt-4">
+    <!-- Recent Allocations -->
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header text-white">
+                <h5 class="mb-0">
+                    <i class="fa fa-clock-rotate-left me-2"></i>
+                    Recent Allocations
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Student</th>
+                            <th>Project</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.RecentAllocations.Any())
+                        {
+                            @foreach (var item in Model.RecentAllocations)
+                            {
+                                <tr>
+                                    <td>
+                                        <i class="fa fa-user-graduate text-primary me-2"></i>
+                                        @item.StudentName
+                                    </td>
+                                    <td>
+                                        @item.ProjectTitle
+                                    </td>
+                                    <td>
+                                        @item.ApplicationDate.ToString("dd-MMM-yyyy")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3"
+                                    class="text-center text-muted py-4">
+                                    No allocations found
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header text-white">
+                <h5 class="mb-0">
+                    <i class="fa fa-bolt me-2"></i>
+                    Quick Actions
+                </h5>
+            </div>
+            <div class="card-body d-grid gap-2">
+                <a asp-action="StudentCreate" asp-controller="Management" class="btn btn-outline-primary" target="_blank">
+                    <i class="fa fa-user-plus me-2"></i>
+                    Add Student
+                </a>
+                <a asp-action="ProjectCreate" asp-controller="Management" class="btn btn-outline-success" target="_blank">
+                    <i class="fa fa-folder-plus me-2"></i>
+                    Add Project
+                </a>
+                <a asp-action="SupervisorCreate" asp-controller="Management" class="btn btn-outline-warning" target="_blank">
+                    <i class="fa-solid fa-user-tie me-2"></i>
+                    Add Supervisor
+                </a>
+                <a asp-action="ApplicationCreate" asp-controller="Management" class="btn btn-outline-info" target="_blank">
+                    <i class="fa fa-check-circle me-2"></i>
+                    Allocate Project
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mt-4">
+    <div class="card-header text-white">
+        <h5 class="mb-0">
+            <i class="fa-solid fa-building-columns me-2"></i>
+            Department Summary
+        </h5>
+    </div>
+
+    <div class="card-body card-department-summary">
+        <div class="row g-3">
+            @foreach (var item in Model.DepartmentSummary)
+            {
+                <div class="col-md-4">
+                    <div class="dept-card">
+                        <div class="dept-title">
+                            @item.DepartmentName
+                        </div>
+                        <div class="dept-stats">
+                            <div class="dept-row">
+                                <span>
+                                    <i class="fa fa-user-graduate"></i>
+                                    Students
+                                </span>
+                                <strong>@item.TotalStudents</strong>
+                            </div>
+
+                            <div class="dept-row">
+                                <span>
+                                    <i class="fa fa-user-tie"></i>
+                                    Supervisors
+                                </span>
+                                <strong>@item.TotalSupervisors</strong>
+                            </div>
+
+                            <div class="dept-row">
+                                <span>
+                                    <i class="fa fa-folder-open"></i>
+                                    Projects
+                                </span>
+                                <strong>@item.TotalProjects</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

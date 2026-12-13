@@ -1,0 +1,62 @@
+﻿@model ProjectViewModel
+
+@{
+    ViewData["Title"] = "Add Project";
+    bool isEdit = Model != null && Model.ProjectID > 0;
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header text-white">
+        <h4 class="mb-0 card-heading">
+            @(isEdit ? "Edit Project" : "Add New Project")
+        </h4>
+    </div>
+    <div class="card-body">
+        <form asp-action="@(isEdit ? "ProjectEdit" : "ProjectCreate")" asp-controller="Management" method="post">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">
+                        Project Title
+                    </label>
+                    <input asp-for="ProjectTitle" class="form-control" />
+                    <span asp-validation-for="ProjectTitle" class="text-danger"></span>
+                    <input asp-for="ProjectID" type="hidden" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">
+                        Max Students
+                    </label>
+                    <input asp-for="MaxStudents" type="number" class="form-control" />
+                    <span asp-validation-for="MaxStudents" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">
+                        Supervisor
+                    </label>
+                    <select asp-for="SupervisorID" asp-items="ViewBag.Supervisors" class="form-select">
+                        <option value="">
+                            Select Supervisor
+                        </option>
+                    </select>
+                    <span asp-validation-for="SupervisorID" class="text-danger"></span>
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">
+                        Description
+                    </label>
+                    <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                
+            </div>
+            <hr />
+            <button type="submit" class="btn btn-success btn-sm">
+                <i class="fa fa-save"></i>
+                @(isEdit ? "Update Project" : "Save Project")
+            </button>
+            <a asp-action="StudentList" asp-controller="Management" class="btn btn-secondary btn-sm ">
+                Back
+            </a>
+        </form>
+    </div>
+</div>

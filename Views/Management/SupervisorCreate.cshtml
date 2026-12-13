@@ -1,0 +1,118 @@
+﻿@model SupervisorViewModel
+
+@{
+    bool isEdit = Model != null && Model.SupervisorID > 0;
+
+    ViewData["Title"] =
+        isEdit
+        ? "Edit Supervisor"
+        : "Add Supervisor";
+}
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header text-white">
+
+        <h4 class="mb-0 card-heading">
+
+            @(isEdit
+                ? "Edit Supervisor"
+                : "Add New Supervisor")
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="@(isEdit ? "SupervisorEdit" : "SupervisorCreate")"
+              asp-controller="Management"
+              method="post">
+
+            <input asp-for="SupervisorID"
+                   type="hidden" />
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Supervisor Name
+                    </label>
+
+                    <input asp-for="SupervisorName"
+                           class="form-control" />
+
+                    <span asp-validation-for="SupervisorName"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Department
+                    </label>
+
+                    <select asp-for="DepartmentID"
+                            asp-items="ViewBag.Departments"
+                            class="form-select">
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="DepartmentID"
+                          class="text-danger"></span>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <button type="submit"
+                    class="btn btn-success btn-sm">
+
+                <i class="fa fa-save"></i>
+
+                @(isEdit
+                    ? "Update Supervisor"
+                    : "Save Supervisor")
+
+            </button>
+
+            <a asp-action="SupervisorList"
+               asp-controller="Management"
+               class="btn btn-secondary btn-sm">
+
+                Back
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

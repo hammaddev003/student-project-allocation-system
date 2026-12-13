@@ -1,0 +1,47 @@
+﻿@model List<StudentStatusReportVM>
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header text-white">
+        <h4 class="mb-0">
+            Student Status Report
+        </h4>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-sm table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Total Applications</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.StudentID</td>
+                        <td>@item.StudentName</td>
+                        <td>@item.TotalApplications</td>
+                        <td>
+                            @if (item.Status == "Allocated")
+                            {
+                                <span class="badge bg-success">
+                                    Allocated
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    Unallocated
+                                </span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

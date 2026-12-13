@@ -1,0 +1,32 @@
+﻿@model List<DepartmentStudentReportVM>
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header text-white">
+        <h4 class="mb-0">
+            Department wise (Student & Supervisors) Report
+        </h4>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-sm table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Department</th>
+                    <th>Total Students</th>
+                    <th>Total Supervisors</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.DepartmentName</td>
+                        <td>@item.TotalStudents</td>
+                        <td>@item.TotalSupervisors</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

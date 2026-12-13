@@ -1,0 +1,437 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - SPAS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <style>
+            :root {
+                --primary: #0358a2;
+                --secondary: #0f172a;
+                --success: #10b981;
+                --warning: #f59e0b;
+                --danger: #ef4444;
+                --light: #f8fafc;
+                --border: #e5e7eb;
+            }
+
+            body {
+                background: #f4f7fb;
+                font-family: 'Segoe UI', sans-serif;
+                overflow-x: hidden;
+                min-height: 100vh;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 260px;
+                height: 100vh;
+                background: var(--secondary);
+                color: #fff;
+                transition: .3s;
+                z-index: 1000;
+            }
+
+                .sidebar.collapsed {
+                    width: 75px;
+                }
+
+            .brand {
+                padding: 20px;
+                text-align: center;
+                border-bottom: 1px solid rgba(255,255,255,.08);
+            }
+
+                .brand h4 {
+                    margin: 0;
+                    color: white;
+                    font-weight: 700;
+                }
+
+                .brand small {
+                    color: #cbd5e1;
+                }
+
+            .menu {
+                padding-top: 15px;
+            }
+
+                .menu a {
+                    display: block;
+                    color: #cbd5e1;
+                    padding: 14px 22px;
+                    text-decoration: none;
+                    transition: .3s;
+                }
+
+                    .menu a:hover,
+                    .menu a.active {
+                        background: rgba(255,255,255,.08);
+                        color: white;
+                        border-left: 4px solid var(--primary);
+                    }
+
+                .menu i {
+                    width: 25px;
+                }
+
+            .main {
+                margin-left: 260px;
+                transition: .3s;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .topbar {
+                background: white;
+                padding: 15px 25px;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .content {
+                padding: 25px;
+                flex: 1;
+            }
+
+            .search-box {
+                width: 350px;
+            }
+
+            .dashboard-card {
+                border: none;
+                border-radius: 18px;
+                box-shadow: 0 3px 15px rgba(0,0,0,.06);
+                transition: .3s;
+            }
+
+                .dashboard-card:hover {
+                    transform: translateY(-5px);
+                }
+
+            .footer {
+                text-align: center;
+                padding: 15px;
+                color: #64748b;
+                margin-top: auto;
+            }
+
+            @@media(max-width:991px) {
+
+                .sidebar {
+                    margin-left: -260px;
+                }
+
+                    .sidebar.show {
+                        margin-left: 0;
+                    }
+
+                .main {
+                    margin-left: 0;
+                }
+            }
+
+            .menu-group .submenu {
+                display: none;
+                background: rgba(255,255,255,.03);
+            }
+
+            .menu-group.active .submenu {
+                display: block;
+            }
+
+            .submenu a {
+                padding-left: 55px !important;
+                font-size: 14px;
+            }
+
+            .menu-parent {
+                cursor: pointer;
+            }
+
+                .menu-parent .fa-chevron-down {
+                    transition: .3s;
+                }
+
+            .menu-group.active .fa-chevron-down {
+                transform: rotate(180deg);
+            }
+
+            .card-header {
+                background-color: #0f172a !important;
+            }
+
+            .card-heading {
+                font-size: medium;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+
+            .table {
+                font-size: 14px;
+            }
+
+                .table thead th {
+                    background: #cbd5e1 !important;
+                    color: #000000;
+                    font-weight: 600;
+                    /* border-bottom: 1px solid #dee2e6; */
+                    white-space: nowrap;
+                    text-transform: uppercase;
+                }
+
+                .table tbody td {
+                    /* padding: 10px 12px; */
+                }
+
+            .table-hover tbody tr:hover {
+                background: #f5f9ff;
+            }
+
+            .btn-sm {
+                padding: .25rem .5rem;
+            }
+
+            .btn-edit {
+                background: #eef4ff;
+                color: #4f7cff;
+                border: 1px solid #dbe7ff;
+                /* border: 1px solid #4f7cff; */
+            }
+
+                .btn-edit:hover {
+                    background: #dfeaff;
+                    color: #3b6ef5;
+                    /* border: 1px solid #4f7cff; */
+                    border: 1px dashed #4f7cff;
+                }
+
+            .btn-delete {
+                background: #fff1f2;
+                color: #e56b7a;
+                border: 1px solid #ffe0e4;
+            }
+
+                .btn-delete:hover {
+                    background: #ffe6ea;
+                    color: #d84f63;
+                    border: 1px dashed #e56b7a;
+                }
+
+            .btn-edit,
+            .btn-delete {
+                border-radius: 8px;
+                padding: 4px 10px;
+                /* border: none; */
+            }
+
+            .btn-add {
+                background: #1e293b;
+                color: #fff;
+                border: 1px solid #334155;
+                border-radius: 8px;
+                /* padding: 8px 14px; */
+                /* font-weight: 500; */
+                transition: all .25s ease;
+                font-size: 0.85rem;
+            }
+
+                .btn-add:hover {
+                    background: #334155;
+                    color: #fff;
+                    border-color: #475569;
+                    transform: translateY(-1px);
+                }
+
+            .text-danger {
+                font-size: 13px;
+                /* margin-top: 4px; */
+                display: block;
+            }
+
+            .badge-allocated {
+                background: #dcfce7;
+                color: #166534;
+                border: 1px solid #bbf7d0;
+                padding: 6px 10px;
+                border-radius: 20px;
+                font-weight: 500;
+            }
+
+            .badge-unallocated {
+                background: #fef3c7;
+                color: #92400e;
+                border: 1px solid #fde68a;
+                padding: 6px 10px;
+                border-radius: 20px;
+                font-weight: 500;
+            }
+
+            .text-red {
+                --bs-text-opacity: 1;
+                color: rgba(var(--bs-danger-rgb), var(--bs-text-opacity)) !important;
+            }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="brand">
+            <h4>SPAS</h4>
+            <small>Project Allocation System</small>
+        </div>
+
+        <div class="menu">
+            <a asp-controller="Home" asp-action="Index">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+
+            <div class="menu-group">
+                <a href="javascript:void(0)" class="menu-parent">
+                    <i class="fas fa-book"></i> Management
+                    <span class="float-end">
+                        <i class="fas fa-chevron-down"></i>
+                    </span>
+                </a>
+                <div class="submenu">
+                    <a asp-controller="Management" asp-action="StudentList">
+                        <i class="fas fa-user-graduate"></i> Students
+                    </a>
+                    <a asp-controller="Management" asp-action="SupervisorList">
+                        <i class="fas fa-user-tie"></i> Supervisors
+                    </a>
+                    <a asp-controller="Management" asp-action="ProjectList">
+                        <i class="fas fa-folder-open"></i> Projects
+                    </a>
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <a href="javascript:void(0)" class="menu-parent">
+                    <i class="fas fa-edit"></i> Operations
+                    <span class="float-end">
+                        <i class="fas fa-chevron-down"></i>
+                    </span>
+                </a>
+                <div class="submenu">
+                    <a asp-controller="Management" asp-action="ApplicationList">
+                        <i class="fas fa-file-alt"></i> Applications
+                    </a>
+                    <a asp-controller="Management" asp-action="AllocationList">
+                        <i class="fas fa-tasks"></i> Allocations
+                    </a>
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <a href="javascript:void(0)" class="menu-parent">
+                    <i class="fas fa-chart-bar"></i> Reports
+                    <span class="float-end">
+                        <i class="fas fa-chevron-down"></i>
+                    </span>
+                </a>
+                <div class="submenu">
+                    <a asp-controller="Report" asp-action="StudentAllocationReport">
+                        <i class="fas fa-file-alt"></i> Student Allocation
+                    </a>
+
+                    <a asp-controller="Report" asp-action="DepartmentStudentReport">
+                        <i class="fas fa-file-alt"></i> Department Wise Data
+                    </a>
+
+                    <a asp-controller="Report" asp-action="StudentStatusReport">
+                        <i class="fas fa-file-alt"></i> Student Status
+                    </a>
+                    
+                    <a asp-controller="Report" asp-action="SupervisorWorkloadReport">
+                        <i class="fas fa-file-alt"></i> Supervisor Workload
+                    </a>
+                    
+                    <a asp-controller="Report" asp-action="ProjectCapacityReport">
+                        <i class="fas fa-file-alt"></i> Project Capacity
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="d-flex align-items-center gap-3">
+            </div>
+            <div class="d-flex align-items-center gap-4">
+                <i class="fas fa-bell fa-lg"></i>
+                <div>
+                    <i class="fas fa-user-circle"></i>
+                    Admin
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="content">
+            @RenderBody()
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Student Project Allocation System © 2026
+        </div>
+    </div>
+    <script>
+            function toggleSidebar() {
+
+                const sidebar =
+                    document.getElementById('sidebar');
+
+                sidebar.classList.toggle('collapsed');
+            }
+
+            document.querySelectorAll('.menu-parent')
+                .forEach(item => {
+                    item.addEventListener('click', function () {
+                        this.parentElement.classList.toggle('active');
+                    });
+            });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        toastr.options = {
+            closeButton: true,
+            progressBar: true,
+            positionClass: "toast-top-right",
+            timeOut: "3000"
+        };
+    </script>
+
+    @await RenderSectionAsync("Scripts", false)
+
+    @if (TempData["Success"] != null)
+    {
+        <script>
+            toastr.success('@TempData["Success"]');
+        </script>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <script>
+            toastr.error('@TempData["Error"]');
+        </script>
+    }
+</body>
+</html>

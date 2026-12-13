@@ -1,0 +1,34 @@
+﻿@model List<ProjectCapacityReportVM>
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header text-white">
+        <h4 class="mb-0">
+            Project Capacity Report
+        </h4>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-sm table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Project Title</th>
+                    <th>Max Students</th>
+                    <th>Allocated Students</th>
+                    <th>Remaining Students</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ProjectTitle</td>
+                        <td>@item.MaxStudents</td>
+                        <td>@item.AllocatedStudents</td>
+                        <td>@item.RemainingSeats</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

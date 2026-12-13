@@ -1,0 +1,68 @@
+﻿@model StudentViewModel
+
+@{
+    ViewData["Title"] = "Add Student";
+    bool isEdit = Model != null && Model.StudentID > 0;
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header text-white">
+        <h4 class="mb-0 card-heading">
+            @(isEdit ? "Edit Student" : "Add New Student")
+        </h4>
+    </div>
+    <div class="card-body">
+        <form asp-action="@(isEdit ? "StudentEdit" : "StudentCreate")" asp-controller="Management" method="post">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        Roll No
+                    </label>
+                    <input asp-for="RollNo" class="form-control" />
+                    <span asp-validation-for="RollNo" class="text-danger"></span>
+                    <input asp-for="StudentID" type="hidden" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        Student Name
+                    </label>
+                    <input asp-for="StudentName" class="form-control" />
+                    <span asp-validation-for="StudentName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        Email
+                    </label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        Semester
+                    </label>
+                    <input asp-for="Semester" type="number" class="form-control" />
+                    <span asp-validation-for="Semester" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        Department
+                    </label>
+                    <select asp-for="DepartmentID" asp-items="ViewBag.Departments" class="form-select">
+                        <option value="">
+                            Select Department
+                        </option>
+                    </select>
+                    <span asp-validation-for="DepartmentID" class="text-danger"></span>
+                </div>
+            </div>
+            <hr />
+            <button type="submit" class="btn btn-success btn-sm">
+                <i class="fa fa-save"></i>
+                @(isEdit ? "Update Student" : "Save Student")
+            </button>
+            <a asp-action="StudentList" asp-controller="Management" class="btn btn-secondary btn-sm ">
+                Back
+            </a>
+        </form>
+    </div>
+</div>
